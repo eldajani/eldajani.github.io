@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Red Moon Films | AI short films by M. Murid Eldajani</title>
+<meta name="description" content="Red Moon Films: original AI short films written and directed by M. Murid Eldajani in Amman, Jordan. Fantasy, science fiction, noir, thriller and more.">
+<meta property="og:title" content="Red Moon Films">
+<meta property="og:description" content="Original AI short films written and directed by M. Murid Eldajani.">
+<meta property="og:type" content="website">
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/bebas-neue@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/400.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/500.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/barlow@5/600.css">
+
+<style>
+  :root {
+    --night: #0d0a10;
+    --dusk: #17111b;
+    --line: #2e2433;
+    --moon: #d8321f;
+    --moon-deep: #7d120f;
+    --bone: #efe6da;
+    --ash: #a79da6;
+    --display: "Bebas Neue", "Arial Narrow", Impact, sans-serif;
+    --body: "Barlow", "Segoe UI", Tahoma, Arial, sans-serif;
+    --page: min(1240px, 100% - 2.5rem);
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+  body {
+    margin: 0;
+    background: var(--night);
+    color: var(--bone);
+    font-family: var(--body);
+    font-size: 1.0625rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+  img { display: block; max-width: 100%; }
+  :focus-visible { outline: 2px solid var(--bone); outline-offset: 3px; }
+
+  .wrap { width: var(--page); margin-inline: auto; }
+
+  /* ---------- Top bar ---------- */
+  .topbar {
+    position: absolute; inset: 0 0 auto 0; z-index: 5;
+    padding-block: 1.25rem;
+  }
+  .topbar .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; }
+  .wordmark {
+    font-family: var(--display); font-size: 1.5rem; letter-spacing: .04em;
+    text-transform: uppercase; white-space: nowrap;
+    text-decoration: none; display: flex; align-items: center; gap: .55rem;
+  }
+  .wordmark::before {
+    content: ""; width: .8rem; height: .8rem; border-radius: 50%;
+    background: var(--moon);
+  }
+  .topbar nav { display: flex; gap: 1.5rem; }
+  .topbar nav a {
+    text-decoration: none; font-weight: 500; font-size: 1rem;
+    padding-block: .25rem; border-bottom: 2px solid transparent;
+  }
+  .topbar nav a:hover { border-bottom-color: var(--moon); }
+
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative; overflow: hidden;
+    min-height: min(92vh, 900px);
+    display: flex; align-items: flex-end;
+    padding-block: 7rem 4rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .moon {
+    position: absolute;
+    width: min(78vw, 860px); aspect-ratio: 1;
+    right: max(-14vw, -200px); top: 50%;
+    transform: translateY(-52%);
+    border-radius: 50%;
+    background:
+      radial-gradient(circle at 34% 30%, rgba(255, 170, 120, .22) 0 9%, transparent 10%),
+      radial-gradient(circle at 62% 58%, rgba(60, 5, 5, .35) 0 13%, transparent 14%),
+      radial-gradient(circle at 28% 66%, rgba(60, 5, 5, .28) 0 7%, transparent 8%),
+      radial-gradient(circle at 70% 26%, rgba(60, 5, 5, .25) 0 5%, transparent 6%),
+      radial-gradient(circle at 46% 44%, rgba(255, 150, 100, .12) 0 20%, transparent 21%),
+      radial-gradient(circle at 36% 32%, #ee5a3a 0%, var(--moon) 38%, var(--moon-deep) 78%, #3d0808 100%);
+    box-shadow: 0 0 140px 30px rgba(216, 50, 31, .22);
+  }
+  .hero .wrap { position: relative; z-index: 2; }
+  .hero h1 {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(4.5rem, min(16vw, 22vh), 14rem);
+    line-height: .84; letter-spacing: .005em; text-transform: uppercase;
+    margin: 0 0 1.75rem;
+    text-shadow: 0 2px 30px rgba(13, 10, 16, .55);
+  }
+  .hero h1 span { display: block; }
+  .hero p {
+    max-width: 34rem; margin: 0 0 2rem;
+    font-size: 1.25rem; line-height: 1.5;
+    text-shadow: 0 1px 14px rgba(13, 10, 16, .8);
+  }
+  .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .btn {
+    display: inline-block; text-decoration: none; cursor: pointer;
+    font: 600 1.0625rem var(--body);
+    padding: .85rem 1.5rem; border: 2px solid var(--bone);
+    background: var(--bone); color: var(--night);
+  }
+  .btn:hover { background: #fff; border-color: #fff; }
+  .btn.ghost { background: rgba(13, 10, 16, .55); color: var(--bone); }
+  .btn.ghost:hover { background: var(--bone); color: var(--night); }
+
+  /* ---------- Sections ---------- */
+  section { padding-block: 5rem; }
+  h2 {
+    font-family: var(--display); font-weight: 400;
+    font-size: clamp(2.75rem, 6vw, 4.5rem);
+    line-height: .95; margin: 0; text-transform: uppercase;
+  }
+
+  /* ---------- Featured ---------- */
+  .featured { background: var(--dusk); border-bottom: 1px solid var(--line); }
+  .featured .wrap {
+    display: grid; gap: 2.5rem; align-items: center;
+    grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);
+  }
+  .featured p { color: var(--ash); margin: 1rem 0 1.75rem; max-width: 26rem; }
+  .featured h2 { font-size: clamp(2.5rem, 5vw, 4rem); }
+  .featured .kicker { color: var(--moon); font-weight: 600; margin: 0 0 .5rem; }
+
+  /* ---------- Film tile (shared) ---------- */
+  .film {
+    display: block; width: 100%; padding: 0; border: 0;
+    background: none; color: inherit; font: inherit;
+    text-align: start; cursor: pointer;
+  }
+  .frame {
+    position: relative; aspect-ratio: 16 / 9; overflow: hidden;
+    background: #241a29;
+    outline: 1px solid var(--line); outline-offset: -1px;
+  }
+  .frame img { width: 100%; height: 100%; object-fit: cover; }
+  .frame::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(13, 10, 16, .55), transparent 45%);
+  }
+  .play {
+    position: absolute; z-index: 2; left: 50%; top: 50%;
+    width: 4rem; height: 4rem; margin: -2rem 0 0 -2rem; border-radius: 50%;
+    background: var(--moon); opacity: 0; transform: scale(.85);
+    transition: opacity .15s, transform .15s;
+  }
+  .play::before {
+    content: ""; position: absolute; left: 54%; top: 50%;
+    transform: translate(-50%, -50%);
+    border-style: solid; border-width: .7rem 0 .7rem 1.15rem;
+    border-color: transparent transparent transparent var(--bone);
+  }
+  .film:hover .play, .film:focus-visible .play, .film.big .play { opacity: 1; transform: none; }
+  .film.big .play { width: 5.5rem; height: 5.5rem; margin: -2.75rem 0 0 -2.75rem; }
+  .film.big .play::before { border-width: .95rem 0 .95rem 1.55rem; }
+  .length {
+    position: absolute; z-index: 2; right: .6rem; bottom: .5rem;
+    font-size: .875rem; font-weight: 600; font-variant-numeric: tabular-nums;
+  }
+  .film h3 {
+    font-family: var(--display); font-weight: 400;
+    font-size: 1.625rem; line-height: 1.05; letter-spacing: .01em;
+    text-transform: uppercase; margin: .75rem 0 0;
+  }
+  .film:hover h3 { color: #fff; text-decoration: underline; text-decoration-color: var(--moon); text-underline-offset: .2em; }
+  .film h3[lang="ar"] { font-family: var(--body); font-weight: 600; font-size: 1.3rem; line-height: 1.4; }
+  @media (prefers-reduced-motion: reduce) { .play { transition: none; } }
+
+  /* ---------- Film list ---------- */
+  .films-head {
+    display: flex; flex-wrap: wrap; align-items: flex-end;
+    justify-content: space-between; gap: 1.5rem; margin-bottom: 2.5rem;
+  }
+  .films-head p { margin: .5rem 0 0; color: var(--ash); }
+  .tools { display: flex; flex-wrap: wrap; gap: .75rem; }
+  .tools label { display: grid; gap: .3rem; font-size: .9375rem; color: var(--ash); }
+  .tools input, .tools select {
+    font: 500 1rem var(--body); color: var(--bone);
+    background: var(--dusk); border: 1px solid var(--line);
+    padding: .7rem .9rem; min-width: 13rem; border-radius: 0;
+  }
+  .tools input::placeholder { color: #7d727c; }
+  .grid {
+    display: grid; gap: 2.5rem 1.5rem; align-items: start;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+  }
+  .empty { color: var(--ash); padding-block: 2rem; }
+  .empty button {
+    font: inherit; color: var(--bone); background: none; border: 0;
+    padding: 0; text-decoration: underline; cursor: pointer;
+  }
+
+  /* ---------- About ---------- */
+  .about { background: var(--dusk); border-block: 1px solid var(--line); }
+  .about .wrap {
+    display: grid; gap: 3rem 4rem;
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  }
+  .about p { max-width: 36rem; margin: 0 0 1rem; color: var(--ash); }
+  .about .lead { font-size: 1.375rem; line-height: 1.5; margin: 1.5rem 0 1rem; color: var(--bone); }
+  .facts { margin: 0; align-self: end; }
+  .facts div { padding-block: 1.1rem; border-top: 1px solid var(--line); }
+  .facts div:last-child { border-bottom: 1px solid var(--line); }
+  .facts dt { font-weight: 600; color: var(--moon); margin-bottom: .2rem; }
+  .facts dd { margin: 0; }
+
+  /* ---------- Contact ---------- */
+  .contact h2 { margin-bottom: 1.5rem; }
+  .mail {
+    display: inline-block; font-family: var(--display);
+    font-size: clamp(1.6rem, 5.2vw, 4rem); line-height: 1.1;
+    text-decoration: underline; text-decoration-color: var(--moon);
+    text-decoration-thickness: 3px; text-underline-offset: .18em;
+    overflow-wrap: anywhere;
+  }
+  .mail:hover { color: #fff; }
+  .links { list-style: none; padding: 0; margin: 2.5rem 0 0; display: flex; flex-wrap: wrap; gap: .75rem; }
+
+  footer { border-top: 1px solid var(--line); padding-block: 2rem; color: var(--ash); font-size: .9375rem; }
+
+  /* ---------- Player ---------- */
+  dialog {
+    width: min(1100px, 100% - 1.5rem); max-height: none;
+    padding: 0; border: 1px solid var(--line);
+    background: var(--night); color: var(--bone);
+  }
+  dialog::backdrop { background: rgba(6, 4, 8, .88); }
+  .player-bar {
+    display: flex; align-items: center; justify-content: space-between;
+    gap: 1rem; padding: .75rem 1rem;
+  }
+  .player-bar h2 { font-size: 1.75rem; line-height: 1.1; }
+  .player-bar h2[lang="ar"] { font-family: var(--body); font-weight: 600; font-size: 1.3rem; }
+  .player-bar button {
+    font: 600 1rem var(--body); color: var(--bone); cursor: pointer;
+    background: none; border: 1px solid var(--line); padding: .5rem 1rem; flex: none;
+  }
+  .player-bar button:hover { border-color: var(--bone); }
+  .screen { aspect-ratio: 16 / 9; background: #000; }
+  .screen iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .player-foot { margin: 0; padding: .75rem 1rem; font-size: .9375rem; color: var(--ash); }
+
+  /* ---------- Small screens ---------- */
+  @media (max-width: 800px) {
+    .topbar nav { gap: .85rem; }
+    .topbar nav a { font-size: .9375rem; }
+    .wordmark { font-size: 1.25rem; }
+    .hero { min-height: 0; padding-block: 15rem 3rem; }
+    .moon { width: 120vw; right: -45vw; top: 0; transform: translateY(-38%); }
+    .featured .wrap, .about .wrap { grid-template-columns: 1fr; }
+    section { padding-block: 3.5rem; }
+    .tools, .tools label { width: 100%; }
+    .tools input, .tools select { width: 100%; }
+    .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.75rem 1rem; }
+    .grid .film h3 { font-size: 1.25rem; }
+    .grid .play { width: 3rem; height: 3rem; margin: -1.5rem 0 0 -1.5rem; }
+    .grid .play::before { border-width: .5rem 0 .5rem .85rem; }
+  }
+</style>
+</head>
+
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <a class="wordmark" href="#top">Red Moon Films</a>
+    <nav aria-label="Main">
+      <a href="#films">Films</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <div class="hero">
+    <div class="moon" aria-hidden="true"></div>
+    <div class="wrap">
+      <h1><span>Red</span><span>Moon</span><span>Films</span></h1>
+      <p>Original AI short films, written and directed by M. Murid Eldajani.</p>
+      <div class="actions">
+        <a class="btn" href="#featured">Watch the featured film</a>
+        <a class="btn ghost" href="#films">See all <span data-count>69</span> films</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="featured" id="featured">
+    <div class="wrap">
+      <div id="featured-slot"></div>
+      <div>
+        <p class="kicker">Featured film</p>
+        <h2 id="featured-title"></h2>
+        <p id="featured-text"></p>
+        <button class="btn" id="featured-play" type="button">Play film</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="films">
+    <div class="wrap">
+      <div class="films-head">
+        <div>
+          <h2>All films</h2>
+          <p id="status" aria-live="polite"></p>
+        </div>
+        <div class="tools">
+          <label>Search by title
+            <input id="search" type="search" placeholder="Type a film title" autocomplete="off">
+          </label>
+          <label>Sort
+            <select id="sort">
+              <option value="new">Newest first</option>
+              <option value="old">Oldest first</option>
+              <option value="long">Longest first</option>
+              <option value="short">Shortest first</option>
+              <option value="az">A to Z</option>
+            </select>
+          </label>
+        </div>
+      </div>
+      <div class="grid" id="grid"></div>
+      <p class="empty" id="empty" hidden></p>
+    </div>
+  </section>
+
+  <section class="about" id="about">
+    <div class="wrap">
+      <div>
+        <h2>About</h2>
+        <p class="lead">I'm M. Murid Eldajani, an independent AI filmmaker based in Amman, Jordan.</p>
+        <p>I write, direct, and edit original short films. The story comes first in every one of them: the tools change from film to film, the storytelling does not.</p>
+        <p>Every film on this site was made by one person, from the first idea to the final cut.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>Based in</dt><dd>Amman, Jordan</dd></div>
+        <div><dt>Genres</dt><dd>Fantasy, dark fantasy, science fiction, psychological thriller, noir, martial arts, and comedy</dd></div>
+        <div><dt>Tools</dt><dd>AI tools of every kind: image, video, voice, and music</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <a class="mail" href="mailto:mezzeldineldajani@gmail.com">mezzeldineldajani@gmail.com</a>
+      <ul class="links">
+        <li><a class="btn ghost" href="https://www.youtube.com/@AIMoviesMMD" target="_blank" rel="noopener">YouTube</a></li>
+        <li><a class="btn ghost" href="https://www.behance.net/eldajanimahdi" target="_blank" rel="noopener">Behance</a></li>
+        <li><a class="btn ghost" href="https://civitai.com/user/eldajanimahdi" target="_blank" rel="noopener">Civitai</a></li>
+      </ul>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">&copy; <span id="year">2026</span> Red Moon Films. All films by M. Murid Eldajani.</div>
+</footer>
+
+<dialog id="player" aria-labelledby="player-title">
+  <div class="player-bar">
+    <h2 id="player-title"></h2>
+    <button type="button" id="player-close">Close</button>
+  </div>
+  <div class="screen"><iframe id="player-frame" title="Film player"
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+  <p class="player-foot">Film not playing? <a id="player-link" href="#" target="_blank" rel="noopener">Watch it on YouTube</a>.</p>
+</dialog>
+
+<script>
+/* =====================================================================
+   SETTINGS  (the only part you ever need to edit)
+   ===================================================================== */
+
+/* AUTOMATIC UPDATES
+   Paste your YouTube Data API key between the quotes. With a key, the site
+   reads your channel and shows every new public film by itself.
+   With no key, the site shows the saved list further down. */
+const API_KEY = "";
+
+/* Your YouTube channel. */
+const CHANNEL_ID = "UCCQIsThvniNEqULfl1FS6Xw";
+
+/* How often a visitor's browser checks the channel again, in minutes. */
+const REFRESH_MINUTES = 60;
+
+/* UNLISTED FILMS, AUTOMATIC (needs the API key above)
+   On YouTube, make one playlist, set it to "Unlisted", and put your unlisted
+   films in it. Paste the playlist ID between the quotes. The ID is the part
+   after "list=" in the playlist link. Every film you add to that playlist
+   then appears on the site by itself. */
+const UNLISTED_PLAYLIST_ID = "PLSdUTB39iKR0";
+
+/* Films to add by hand (works without a key). They are shown first.
+   One line per film:
+   ["YouTube video ID", "Title", "minutes:seconds"],
+   The video ID is the part after "v=" in the YouTube link. */
+const EXTRA_FILMS = [
+];
+
+/* Videos from your channel that should NOT appear on the site.
+   Put their video IDs here, for example: ["abc123", "def456"] */
+const HIDE = [
+];
+
+/* The film in the big "Featured film" block, and the line of text under its title. */
+const FEATURED_ID = "Jm_Yz5lezuw";
+const FEATURED_TEXT = "An apocalyptic fantasy thriller about Planet X, Earth, and a chosen one.";
+
+/* SAVED LIST
+   Used when there is no API key, or when YouTube cannot be reached.
+   Newest film first: ["YouTube video ID", "Title", "minutes:seconds"] */
+const FILMS = [
+  ["izqWKPbEqUM", "العين التي لا ترى", "5:09"],
+  ["UMvf0E-vQ40", "Hamza The Champion", "19:36"],
+  ["Jm_Yz5lezuw", "The Last Tide", "14:03"],
+  ["E3viZCh-HbY", "The Memory Of War", "12:04"],
+  ["f3PRx5NRcrs", "Lacuna", "12:02"],
+  ["3sCFTHDG4yU", "Loop 101", "8:29"],
+  ["e71-7czvKWg", "All The Light We Burry", "16:17"],
+  ["rnTsyzj725Q", "Neural Archaeology", "11:30"],
+  ["MQ6z0vKCJj0", "The Last Yard", "11:56"],
+  ["ZT5yYoVV0k8", "Graveshift", "10:48"],
+  ["gTAwPsJ2oeg", "Tiny Titan", "11:27"],
+  ["IPCR7wPwQlM", "Golden Scars", "7:23"],
+  ["ek2fQ4efdsg", "The Guardian", "5:52"],
+  ["Do_nPmL_eGM", "The Impossible Bounty", "12:36"],
+  ["mYYlRaGZWV0", "Mirror Planets", "7:38"],
+  ["SFE-eYrp6eI", "Synthetic Fury", "6:17"],
+  ["pqKmpQ0RRgY", "Blink", "2:44"],
+  ["gxOYPARzrwY", "The Whale's Treasure", "11:57"],
+  ["k_VaElFsgb8", "The Garden Of Shadows", "6:16"],
+  ["9cuAuX4xOWk", "The Cold Horizon : Sponsored By Higgsfield AI : Cinema Studio 2.0", "3:31"],
+  ["JRsH2EXTL2s", "Based On A True Story, Montreal 2010 : An Eye For An Eye", "7:18"],
+  ["7h3M4_0r0KI", "The Sunday Dinner", "4:22"],
+  ["xGhr86cHWPw", "The Epic Of Sayf : Book Of The Nile", "9:37"],
+  ["4458DcukgmA", "Dead End", "8:18"],
+  ["QsaVqpzp03Q", "City Of Dust", "4:38"],
+  ["tXZYAfBtBz0", "Men In The Sun...رجال في الشمس", "6:20"],
+  ["kzNUTo-G-aI", "The Touch of Truth", "4:38"],
+  ["JD_9879eR_s", "The Bitter Fruit", "5:55"],
+  ["JySNmVHVd54", "What's My Name", "4:16"],
+  ["dN9FF6QB3a4", "Before The Light Fades", "9:22"],
+  ["RB3aW0TDx7g", "The Sea Between Us", "6:35"],
+  ["sxpo4887Q4w", "The Last Sailor", "6:23"],
+  ["IP0_-iID2C0", "Awakened Evil", "8:04"],
+  ["WoKqjNQNl10", "A Vow of Silver", "16:01"],
+  ["qic8GyrA74c", "The New World Order", "10:48"],
+  ["Fzld1S6BOWg", "The Seeker", "7:12"],
+  ["6A2fIHMvPSg", "Bad Dream", "4:09"],
+  ["jXP2Jx21mjc", "The Secrets of Iram", "9:39"],
+  ["ahIVsSmSmz4", "Beyond the Horizon: An AI MMD Cinematic Movie", "8:31"],
+  ["VPbb3HJGPE8", "Shared Dream", "9:13"],
+  ["tscOYXqIv54", "Dream Hunter", "9:15"],
+  ["u4k3zjez430", "Echo Protocol", "8:47"],
+  ["hpugmH2cQIk", "The Canary's Song", "6:51"],
+  ["Jz-lVfF847o", "The Garden", "12:37"],
+  ["_TweduowMB4", "Zikola", "9:51"],
+  ["Dt4DT1qt2t8", "The First Predator", "6:12"],
+  ["jlcUNrbUxLY", "The Message In The Bottle", "7:34"],
+  ["gkPmWqmpAx0", "The Guardian Of The Nile", "5:19"],
+  ["kEVHrBn0dU0", "The Crystal Tear", "3:56"],
+  ["RH7TowhxFXg", "Years", "4:44"],
+  ["6PN20idaskY", "The Last Bloom", "5:38"],
+  ["51ljoGN0SZA", "Still Watching Us Part2", "5:32"],
+  ["lM8e66rsAMQ", "The Date That Kills A Jinni", "8:14"],
+  ["rODRRE5Nb3A", "The River Of Madness", "6:56"],
+  ["Zu5z7bRTmz8", "The Magic Ring", "5:42"],
+  ["v67KZDSllZg", "Morning", "3:26"],
+  ["2wJakE466kI", "ClockWork", "6:13"],
+  ["ZLvbIpANhZA", "Jordan Awaits You", "3:19"],
+  ["BeezECxmM2c", "Route 7", "3:12"],
+  ["gcOQsFqr0xs", "Rain", "3:01"],
+  ["jdFymg9cIBk", "Memory Trace", "9:45"],
+  ["c0bRCLrOPp4", "Umbrella", "4:00"],
+  ["QFh5vdceaWs", "The Witness Olive Tree", "3:50"],
+  ["d2oZUBW2aYk", "The Cartographer", "4:59"],
+  ["RnyH0_vLIyE", "The Bench", "5:18"],
+  ["J84UYUZKE9w", "Road That Goes Doesn't Return", "8:19"],
+  ["Jthrorz-Mfc", "Scheherazade", "3:47"],
+  ["OlDPrieV59Y", "Sinbad", "4:18"],
+  ["2tPPcm7zzrA", "Ashes Of The Archive", "6:16"],
+  ["fFK5Bb6ZUWc", "Still Watching Us", "7:50"],
+  ["A5ARgR9NqX0", "Clock Maker", "7:41"]
+];
+
+/* ===================================================================== */
+
+const $ = (sel) => document.querySelector(sel);
+const thumb = (id) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+
+function toSeconds(length) {
+  return String(length).split(":").map(Number).reduce((total, part) => total * 60 + part, 0);
+}
+function toLength(seconds) {
+  const h = Math.floor(seconds / 3600), m = Math.floor((seconds % 3600) / 60), sec = seconds % 60;
+  const two = (n) => String(n).padStart(2, "0");
+  return h ? `${h}:${two(m)}:${two(sec)}` : `${m}:${two(sec)}`;
+}
+
+/* Turns rows of [id, title, length] into the film list, newest first. */
+function build(rows) {
+  const seen = new Set(HIDE);
+  const out = [];
+  [...EXTRA_FILMS, ...rows].forEach(([id, title, length]) => {
+    if (!id || seen.has(id)) return;
+    seen.add(id);
+    out.push({
+      id, title, length, seconds: toSeconds(length), order: out.length,
+      arabic: /^[^A-Za-z]*[\u0600-\u06FF]/.test(title)   /* the title starts in Arabic */
+    });
+  });
+  return out;
+}
+
+let films = build(FILMS);
+
+/* ---------- Player ---------- */
+const player = $("#player");
+const frame = $("#player-frame");
+
+function play(film) {
+  const title = $("#player-title");
+  title.textContent = film.title;
+  film.arabic ? title.setAttribute("lang", "ar") : title.removeAttribute("lang");
+  title.dir = film.arabic ? "rtl" : "ltr";
+  $("#player-link").href = `https://www.youtube.com/watch?v=${film.id}`;
+  frame.src = `https://www.youtube-nocookie.com/embed/${film.id}?autoplay=1&rel=0`;
+  player.showModal();
+}
+player.addEventListener("close", () => { frame.src = "about:blank"; });
+player.addEventListener("click", (e) => { if (e.target === player) player.close(); });
+$("#player-close").addEventListener("click", () => player.close());
+
+/* ---------- Film tile ---------- */
+function tile(film, big) {
+  const b = document.createElement("button");
+  b.type = "button";
+  b.className = big ? "film big" : "film";
+  b.setAttribute("aria-label", film.length ? `Play ${film.title}, ${film.length}` : `Play ${film.title}`);
+
+  const fr = document.createElement("span");
+  fr.className = "frame";
+  fr.style.display = "block";
+  const img = document.createElement("img");
+  img.alt = "";
+  img.loading = big ? "eager" : "lazy";
+  img.src = thumb(film.id);
+  img.addEventListener("error", () => img.remove());
+  const pl = document.createElement("span"); pl.className = "play";
+  const len = document.createElement("span"); len.className = "length"; len.textContent = film.length;
+  fr.append(img, pl);
+  if (film.length) fr.append(len);
+  b.append(fr);
+
+  if (!big) {
+    const h = document.createElement("h3");
+    h.textContent = film.title;
+    if (film.arabic) { h.lang = "ar"; h.dir = "rtl"; }
+    b.append(h);
+  }
+  b.addEventListener("click", () => play(film));
+  return b;
+}
+
+/* ---------- Featured ---------- */
+let featured = null;
+function drawFeatured() {
+  const pick = films.find((f) => f.id === FEATURED_ID) || films[0];
+  if (!pick || (featured && featured.id === pick.id && featured.title === pick.title)) return;
+  featured = pick;
+  $("#featured-slot").replaceChildren(tile(featured, true));
+  $("#featured-title").textContent = featured.title;
+  const text = $("#featured-text");
+  text.textContent = featured.id === FEATURED_ID ? FEATURED_TEXT : "";
+  text.hidden = !text.textContent;
+}
+$("#featured-play").addEventListener("click", () => { if (featured) play(featured); });
+
+/* ---------- Grid, search, sort ---------- */
+const grid = $("#grid");
+const search = $("#search");
+const sort = $("#sort");
+const sorters = {
+  new: (a, b) => a.order - b.order,
+  old: (a, b) => b.order - a.order,
+  long: (a, b) => b.seconds - a.seconds,
+  short: (a, b) => a.seconds - b.seconds,
+  az: (a, b) => a.title.localeCompare(b.title)
+};
+
+function draw() {
+  const q = search.value.trim().toLowerCase();
+  const list = films.filter((f) => f.title.toLowerCase().includes(q)).sort(sorters[sort.value]);
+  grid.replaceChildren(...list.map((f) => tile(f, false)));
+
+  const empty = $("#empty");
+  if (list.length === 0) {
+    empty.hidden = false;
+    empty.textContent = `No film title contains "${search.value.trim()}". `;
+    const clear = document.createElement("button");
+    clear.type = "button";
+    clear.textContent = `Show all ${films.length} films`;
+    clear.addEventListener("click", () => { search.value = ""; draw(); search.focus(); });
+    empty.append(clear);
+  } else {
+    empty.hidden = true;
+  }
+  $("#status").textContent = q
+    ? `${list.length} of ${films.length} films`
+    : `${films.length} films, all free to watch here`;
+  document.querySelectorAll("[data-count]").forEach((el) => { el.textContent = films.length; });
+}
+search.addEventListener("input", draw);
+sort.addEventListener("change", draw);
+
+function show(rows) {
+  films = build(rows);
+  drawFeatured();
+  draw();
+}
+
+/* ---------- Automatic updates from YouTube ---------- */
+const CACHE = "red-moon-films-list";
+const SOURCE = CHANNEL_ID + "|" + UNLISTED_PLAYLIST_ID;
+
+function readCache() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(CACHE));
+    if (saved && saved.channel === SOURCE && Array.isArray(saved.rows) && saved.rows.length) return saved;
+  } catch (e) { /* storage is switched off or empty: carry on without it */ }
+  return null;
+}
+function writeCache(rows) {
+  try { localStorage.setItem(CACHE, JSON.stringify({ channel: SOURCE, time: Date.now(), rows })); }
+  catch (e) { /* storage is switched off: the list is simply fetched again next visit */ }
+}
+
+async function youtube(path, params) {
+  const url = new URL("https://www.googleapis.com/youtube/v3/" + path);
+  Object.entries({ ...params, key: API_KEY }).forEach(([k, v]) => url.searchParams.set(k, v));
+  const reply = await fetch(url);
+  if (!reply.ok) throw new Error(`YouTube ${path} answered ${reply.status}`);
+  return reply.json();
+}
+
+async function playlistVideos(playlistId) {
+  const list = [];
+  let pageToken = "";
+  do {
+    const params = { part: "snippet,contentDetails", maxResults: 50, playlistId };
+    if (pageToken) params.pageToken = pageToken;
+    const data = await youtube("playlistItems", params);
+    (data.items || []).forEach((item) => list.push({
+      id: item.contentDetails.videoId,
+      title: (item.snippet && item.snippet.title) || "",
+      date: item.contentDetails.videoPublishedAt || ""
+    }));
+    pageToken = data.nextPageToken || "";
+  } while (pageToken && list.length < 1000);
+  if (!list.length) throw new Error("The playlist is empty");
+  return list;
+}
+
+async function videoDetails(ids) {
+  const found = new Map();
+  for (let i = 0; i < ids.length; i += 50) {
+    const data = await youtube("videos", {
+      part: "snippet,contentDetails,status", maxResults: 50, id: ids.slice(i, i + 50).join(",")
+    });
+    (data.items || []).forEach((v) => {
+      const d = /PT(?:(\d+)H)?(?:(\d+)M)?(?:(\d+)S)?/.exec((v.contentDetails || {}).duration || "") || [];
+      found.set(v.id, {
+        title: v.snippet.title,
+        date: v.snippet.publishedAt || "",
+        seconds: (+d[1] || 0) * 3600 + (+d[2] || 0) * 60 + (+d[3] || 0),
+        privacy: (v.status || {}).privacyStatus || "public",
+        embeddable: (v.status || {}).embeddable !== false
+      });
+    });
+  }
+  return found;
+}
+
+async function fetchFromYouTube() {
+  const picked = new Map();   /* video ID -> { row, date } */
+
+  /* 1. Public films on the channel */
+  const tail = CHANNEL_ID.slice(2);
+  let uploads, withoutShorts = true;
+  try {
+    uploads = await playlistVideos("UULF" + tail);    /* the channel's long videos only */
+  } catch (e) {
+    uploads = await playlistVideos("UU" + tail);      /* every upload; Shorts are removed below */
+    withoutShorts = false;
+  }
+  const info = await videoDetails(uploads.map((v) => v.id));
+  uploads.forEach((v) => {
+    const d = info.get(v.id);
+    if (!d || d.privacy !== "public" || !d.embeddable) return;
+    if (!d.seconds) return;                                   /* live streams and premieres not yet shown */
+    if (!withoutShorts && d.seconds <= 180) return;           /* Shorts run 3 minutes at most */
+    picked.set(v.id, { row: [v.id, d.title, toLength(d.seconds)], date: d.date || v.date });
+  });
+  if (!picked.size) throw new Error("No films came back from YouTube");
+
+  /* 2. Unlisted films from your playlist */
+  if (UNLISTED_PLAYLIST_ID) {
+    try {
+      const extra = (await playlistVideos(UNLISTED_PLAYLIST_ID)).filter((v) => !picked.has(v.id));
+      const more = await videoDetails(extra.map((v) => v.id));
+      extra.forEach((v) => {
+        const d = more.get(v.id);
+        if (d) {
+          if (d.privacy === "private" || !d.embeddable) return;
+          picked.set(v.id, { row: [v.id, d.title, d.seconds ? toLength(d.seconds) : ""], date: d.date || v.date });
+        } else if (v.title && v.title !== "Private video" && v.title !== "Deleted video") {
+          picked.set(v.id, { row: [v.id, v.title, ""], date: v.date });   /* length unknown */
+        }
+      });
+    } catch (error) {
+      console.warn("The unlisted playlist could not be read, so only channel films are shown.", error);
+    }
+  }
+
+  /* Newest first */
+  const when = (x) => Date.parse(x.date) || Infinity;
+  return [...picked.values()].sort((a, b) => when(b) - when(a)).map((x) => x.row);
+}
+
+const saved = API_KEY ? readCache() : null;
+show(saved ? saved.rows : FILMS);
+
+if (API_KEY && (!saved || Date.now() - saved.time > REFRESH_MINUTES * 60000)) {
+  fetchFromYouTube()
+    .then((rows) => { writeCache(rows); show(rows); })
+    .catch((error) => { console.warn("Automatic update skipped, showing the saved list.", error); });
+}
+
+$("#year").textContent = new Date().getFullYear();
+</script>
+</body>
+</html>
