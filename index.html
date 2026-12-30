@@ -471,6 +471,14 @@ const GENRE_BUTTONS = true;
 const HIDE_PLAYLISTS = [
 ];
 
+/* STORY TEXT WRITTEN FOR THE SITE
+   The story under a film normally comes from its YouTube description.
+   A text written here is shown instead. One line per film:
+   "YouTube video ID": "The story text.",
+   The video ID is the part after "v=" in the YouTube link. */
+const STORIES = {
+};
+
 /* A film shows a "New" mark for this many days after it is published. */
 const NEW_DAYS = 14;
 
@@ -619,7 +627,7 @@ function build(rows) {
     const age = date ? (Date.now() - Date.parse(date)) / 86400000 : NaN;
     out.push({
       id, title, length: length || "", seconds: toSeconds(length || 0), order: out.length,
-      date: date || "", story: story || "",
+      date: date || "", story: STORIES[id] || story || "",
       fresh: age >= 0 && age <= NEW_DAYS,
       arabic: /^[^A-Za-z]*[\u0600-\u06FF]/.test(title)   /* the title starts in Arabic */
     });
