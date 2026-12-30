@@ -217,8 +217,10 @@
   /* ---------- Awards ---------- */
   .awards { border-bottom: 1px solid var(--line); }
   .awards-text { color: var(--ash); max-width: 42rem; margin: 1rem 0 2.5rem; }
-  .award { display: block; margin-top: .45rem; font-weight: 600; line-height: 1.35; }
-  .award-where { display: block; margin-top: .1rem; color: var(--ash); font-size: .9375rem; line-height: 1.4; white-space: pre-line; }
+  .award-row { display: flex; align-items: center; gap: .7rem; margin-top: .65rem; }
+  .laurel { width: 3.5rem; height: auto; flex: none; }
+  .award { display: block; font-weight: 600; line-height: 1.35; }
+  .award-where { display: block; margin-top: .1rem; color: var(--ash); font-size: .875rem; line-height: 1.4; white-space: pre-line; }
   @media (min-width: 801px) {
     .awards .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
   }
@@ -305,6 +307,10 @@
     .grid .film h3 { font-size: 1.25rem; }
     .grid .play { width: 3rem; height: 3rem; margin: -1.5rem 0 0 -1.5rem; }
     .grid .play::before { border-width: .5rem 0 .5rem .85rem; }
+    .award-row { gap: .55rem; margin-top: .5rem; }
+    .laurel { width: 2.75rem; }
+    .award { font-size: .9375rem; }
+    .award-where { font-size: .8125rem; }
   }
 </style>
 </head>
@@ -601,14 +607,15 @@ const STORIES = {
 
 /* AWARDS
    The films in the "Awards" block, in this order. One line per award:
-   ["YouTube video ID", "Result", "Festival", "Category"],
+   ["YouTube video ID", "Result", "Festival", "Category", "laurel picture"],
+   The laurel picture is a file next to this page. Leave it out for no laurel.
    With no lines here, the block and its "Awards" menu link are hidden. */
 const AWARDS = [
-  ["JD_9879eR_s", "Honorable Mention", "Chroma Awards, Season 1", "Drama / Romance"],
-  ["RB3aW0TDx7g", "Honorable Mention", "Chroma Awards, Season 1", "Drama / Romance"],
-  ["JySNmVHVd54", "Honorable Mention", "Chroma Awards, Season 1", "Horror / Thriller"],
-  ["IP0_-iID2C0", "Honorable Mention", "Chroma Awards, Season 1", "Sci-Fi / Fantasy"],
-  ["Dt4DT1qt2t8", "Honorable Mention", "Chroma Awards, Season 1", "Sci-Fi / Fantasy"]
+  ["JD_9879eR_s", "Honorable Mention", "Chroma Awards, Season 1", "Drama / Romance", "laurel-chroma.png"],
+  ["RB3aW0TDx7g", "Honorable Mention", "Chroma Awards, Season 1", "Drama / Romance", "laurel-chroma.png"],
+  ["JySNmVHVd54", "Honorable Mention", "Chroma Awards, Season 1", "Horror / Thriller", "laurel-chroma.png"],
+  ["IP0_-iID2C0", "Honorable Mention", "Chroma Awards, Season 1", "Sci-Fi / Fantasy", "laurel-chroma.png"],
+  ["Dt4DT1qt2t8", "Honorable Mention", "Chroma Awards, Season 1", "Sci-Fi / Fantasy", "laurel-chroma.png"]
 ];
 
 /* The text under the "Awards" title. */
@@ -929,12 +936,24 @@ function tile(film, big, award) {
     if (film.arabic) { h.lang = "ar"; h.dir = "rtl"; }
     b.append(h);
   }
-  if (award) {                       /* award = [result, festival, category] */
-    const what = document.createElement("span"); what.className = "award"; what.textContent = award[0];
+  if (award) {                       /* award = [result, festival, category, laurel picture] */
+    const facts = award.slice(0, 3);
+    const row = document.createElement("span"); row.className = "award-row";
+    if (award[3]) {
+      const laurel = document.createElement("img");
+      laurel.className = "laurel"; laurel.alt = ""; laurel.loading = "lazy"; laurel.src = award[3];
+      laurel.width = 220; laurel.height = 233;
+      laurel.addEventListener("error", () => laurel.remove());
+      row.append(laurel);
+    }
+    const words = document.createElement("span");
+    const what = document.createElement("span"); what.className = "award"; what.textContent = facts[0];
     const where = document.createElement("span"); where.className = "award-where";
-    where.textContent = award.slice(1).filter(Boolean).join("\n");
-    b.append(what, where);
-    b.setAttribute("aria-label", `${b.getAttribute("aria-label")}. ${award.filter(Boolean).join(", ")}`);
+    where.textContent = facts.slice(1).filter(Boolean).join("\n");
+    words.append(what, where);
+    row.append(words);
+    b.append(row);
+    b.setAttribute("aria-label", `${b.getAttribute("aria-label")}. ${facts.filter(Boolean).join(", ")}`);
   }
   b.addEventListener("click", () => play(film));
   return b;
