@@ -84,42 +84,24 @@
   }
   .topbar nav a.subscribe:hover { background: var(--moon-btn-hover); }
 
-  /* ---------- Hero ---------- */
-  .hero {
-    position: relative; overflow: hidden;
-    min-height: min(92vh, 900px);
-    display: flex; align-items: flex-end;
-    padding-block: 7rem 4rem;
-    border-bottom: 1px solid var(--line);
+  /* ---------- Hero (the animated banner) ---------- */
+  .hero { background: #050406; border-bottom: 1px solid var(--line); padding-bottom: 3rem; }
+  .hero-video {
+    display: block; width: 100%; height: auto; aspect-ratio: 16 / 9;
+    max-height: calc(100vh - 11.5rem); min-height: 16rem;
+    object-fit: cover; background: #050406;
   }
-  .moon {
-    position: absolute;
-    width: min(78vw, 860px); aspect-ratio: 1;
-    right: max(-14vw, -200px); top: 50%;
-    transform: translateY(-52%);
-    border-radius: 50%;
-    background:
-      radial-gradient(circle at 34% 30%, rgba(255, 170, 120, .22) 0 9%, transparent 10%),
-      radial-gradient(circle at 62% 58%, rgba(60, 5, 5, .35) 0 13%, transparent 14%),
-      radial-gradient(circle at 28% 66%, rgba(60, 5, 5, .28) 0 7%, transparent 8%),
-      radial-gradient(circle at 70% 26%, rgba(60, 5, 5, .25) 0 5%, transparent 6%),
-      radial-gradient(circle at 46% 44%, rgba(255, 150, 100, .12) 0 20%, transparent 21%),
-      radial-gradient(circle at 36% 32%, #ee5a3a 0%, var(--moon) 38%, var(--moon-deep) 78%, #3d0808 100%);
-    box-shadow: 0 0 140px 30px rgba(216, 50, 31, .22);
+  .hero-frame { position: relative; }
+  .hero-frame::after {               /* the banner fades into the page below it */
+    content: ""; position: absolute; inset: auto 0 0 0; height: 22%;
+    background: linear-gradient(to top, #050406, rgba(5, 4, 6, 0));
+    pointer-events: none;
   }
-  .hero .wrap { position: relative; z-index: 2; }
-  .hero h1 {
-    font-family: var(--display); font-weight: 400;
-    font-size: clamp(4.5rem, min(16vw, 22vh), 14rem);
-    line-height: .84; letter-spacing: .005em; text-transform: uppercase;
-    margin: 0 0 1.75rem;
-    text-shadow: 0 2px 30px rgba(13, 10, 16, .55);
-  }
-  .hero h1 span { display: block; }
-  .hero p {
-    max-width: 34rem; margin: 0 0 2rem;
-    font-size: 1.25rem; line-height: 1.5;
-    text-shadow: 0 1px 14px rgba(13, 10, 16, .8);
+  .hero .wrap { margin-top: -1.5rem; position: relative; }
+  .hero p { max-width: 34rem; margin: 0 0 1.5rem; font-size: 1.25rem; line-height: 1.5; }
+  .sr-only {
+    position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0;
   }
   .actions { display: flex; flex-wrap: wrap; gap: .75rem; }
   .btn {
@@ -311,8 +293,10 @@
     .player-bar h2 { font-size: 1.5rem; }
     .topbar nav a { font-size: .9375rem; }
     .wordmark { font-size: 1.25rem; }
-    .hero { min-height: 0; padding-block: 15rem 3rem; }
-    .moon { width: 120vw; right: -45vw; top: 0; transform: translateY(-38%); }
+    .hero { padding-top: 7.5rem; }
+    /* On small screens the banner is shown a little closer, so the name is easier to read. */
+    .hero-video { max-height: none; min-height: 0; aspect-ratio: 13 / 9; object-position: 79% 50%; }
+    .hero .wrap { margin-top: .5rem; }
     .featured .wrap, .about .wrap { grid-template-columns: 1fr; }
     section { padding-block: 3.5rem; }
     .tools, .tools label { width: 100%; }
@@ -343,9 +327,14 @@
 <main id="top">
 
   <div class="hero">
-    <div class="moon" aria-hidden="true"></div>
+    <div class="hero-frame">
+      <video class="hero-video" id="hero-video" width="1920" height="1080" poster="hero-poster.jpg"
+             autoplay muted loop playsinline preload="metadata" aria-hidden="true" tabindex="-1">
+        <source src="hero.mp4" type="video/mp4">
+      </video>
+    </div>
     <div class="wrap">
-      <h1><span>Red</span><span>Moon</span><span>Films</span></h1>
+      <h1 class="sr-only">Red Moon Films</h1>
       <p>Original AI short films, written and directed by M. Murid Eldajani.</p>
       <div class="actions">
         <a class="btn" href="#featured">Watch the featured film</a>
@@ -796,6 +785,17 @@ function countPlay(film) {
   } catch (e) { /* the counter is blocked or not loaded: nothing to do */ }
 }
 
+/* ---------- Animated banner at the top ---------- */
+const banner = $("#hero-video");
+const stillOnly = window.matchMedia("(prefers-reduced-motion: reduce)").matches;   /* visitors who ask for less motion see a still picture */
+if (stillOnly) { banner.removeAttribute("autoplay"); banner.pause(); }
+function runBanner(on) {
+  if (stillOnly) return;
+  if (!on) { banner.pause(); return; }
+  const started = banner.play();
+  if (started && started.catch) started.catch(() => { /* the browser refuses to play by itself: the still picture stays */ });
+}
+
 /* ---------- Player (each film has its own link: ?film=VIDEO_ID) ---------- */
 const player = $("#player");
 const screen = $("#player-screen");
@@ -850,6 +850,7 @@ function play(film, fromLink) {
   }
   if (!player.open) player.showModal();
   player.scrollTop = 0;
+  runBanner(false);                  /* the banner rests while a film plays */
 }
 
 /* Opens the film named in the address, when it is in the list. */
@@ -862,6 +863,7 @@ function openLinked() {
 
 player.addEventListener("close", () => {
   screen.replaceChildren();          /* stops the film */
+  runBanner(true);
   document.title = SITE_TITLE;
   current = null;
   if (linkedId()) {
