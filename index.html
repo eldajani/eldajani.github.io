@@ -215,6 +215,7 @@
   }
   .tools input::placeholder { color: #7d727c; }
   .genres { display: flex; flex-wrap: wrap; gap: .5rem; margin: -1rem 0 2.5rem; }
+  .genres[hidden] { display: none; }
   .genres button {
     font: 600 .9375rem var(--body); color: var(--bone); cursor: pointer;
     background: none; border: 1px solid var(--line); padding: .55rem 1rem;
@@ -229,6 +230,15 @@
   .empty button {
     font: inherit; color: var(--bone); background: none; border: 0;
     padding: 0; text-decoration: underline; cursor: pointer;
+  }
+
+  /* ---------- Awards ---------- */
+  .awards { border-bottom: 1px solid var(--line); }
+  .awards-text { color: var(--ash); max-width: 42rem; margin: 1rem 0 2.5rem; }
+  .award { display: block; margin-top: .45rem; font-weight: 600; line-height: 1.35; }
+  .award-where { display: block; margin-top: .1rem; color: var(--ash); font-size: .9375rem; line-height: 1.4; white-space: pre-line; }
+  @media (min-width: 801px) {
+    .awards .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
   }
 
   /* ---------- About ---------- */
@@ -322,6 +332,7 @@
     <a class="wordmark" href="#top"><img src="logo.png" alt="" width="155" height="240">Red Moon Films</a>
     <nav aria-label="Main">
       <a href="#films">Films</a>
+      <a href="#awards" id="awards-link" hidden>Awards</a>
       <a href="#about">About</a>
       <a href="#contact">Contact</a>
       <a class="subscribe" href="https://www.youtube.com/@AIMoviesMMD?sub_confirmation=1" target="_blank" rel="noopener">Subscribe</a>
@@ -352,6 +363,14 @@
         <p id="featured-text"></p>
         <button class="btn" id="featured-play" type="button">Play film</button>
       </div>
+    </div>
+  </section>
+
+  <section class="awards" id="awards" hidden>
+    <div class="wrap">
+      <h2>Awards</h2>
+      <p class="awards-text" id="awards-text"></p>
+      <div class="grid" id="awards-grid"></div>
     </div>
   </section>
 
@@ -588,6 +607,21 @@ const STORIES = {
   /* Clock Maker */
   "A5ARgR9NqX0": "A little girl walks into an old clockmaker's workshop, full of gears and ticking. He shows her a watch that does more than tell the time, and soon the clockwork is shining on her own skin.",
 };
+
+/* AWARDS
+   The films in the "Awards" block, in this order. One line per award:
+   ["YouTube video ID", "Result", "Festival", "Category"],
+   With no lines here, the block and its "Awards" menu link are hidden. */
+const AWARDS = [
+  ["JD_9879eR_s", "Honorable Mention", "Chroma Awards, Season 1", "Drama / Romance"],
+  ["RB3aW0TDx7g", "Honorable Mention", "Chroma Awards, Season 1", "Drama / Romance"],
+  ["JySNmVHVd54", "Honorable Mention", "Chroma Awards, Season 1", "Horror / Thriller"],
+  ["IP0_-iID2C0", "Honorable Mention", "Chroma Awards, Season 1", "Sci-Fi / Fantasy"],
+  ["Dt4DT1qt2t8", "Honorable Mention", "Chroma Awards, Season 1", "Sci-Fi / Fantasy"]
+];
+
+/* The text under the "Awards" title. */
+const AWARDS_TEXT = "Five films received an Honorable Mention at the Chroma Awards, Season 1, the AI film, music and games competition powered by ElevenLabs. An honorable mention means the film was in about the top 10% of 6,649 submissions.";
 
 /* A film shows a "New" mark for this many days after it is published. */
 const NEW_DAYS = 14;
@@ -861,7 +895,7 @@ shareButton.addEventListener("click", async () => {
 });
 
 /* ---------- Film tile ---------- */
-function tile(film, big) {
+function tile(film, big, award) {
   const b = document.createElement("button");
   b.type = "button";
   b.className = big ? "film big" : "film";
@@ -891,6 +925,13 @@ function tile(film, big) {
     if (film.arabic) { h.lang = "ar"; h.dir = "rtl"; }
     b.append(h);
   }
+  if (award) {                       /* award = [result, festival, category] */
+    const what = document.createElement("span"); what.className = "award"; what.textContent = award[0];
+    const where = document.createElement("span"); where.className = "award-where";
+    where.textContent = award.slice(1).filter(Boolean).join("\n");
+    b.append(what, where);
+    b.setAttribute("aria-label", `${b.getAttribute("aria-label")}. ${award.filter(Boolean).join(", ")}`);
+  }
   b.addEventListener("click", () => play(film));
   return b;
 }
@@ -910,6 +951,19 @@ function drawFeatured() {
   text.hidden = !text.textContent;
 }
 $("#featured-play").addEventListener("click", () => { if (featured) play(featured); });
+
+/* ---------- Awards ---------- */
+function drawAwards() {
+  const tiles = [];
+  AWARDS.forEach(([id, ...award]) => {
+    const film = films.find((f) => f.id === id);
+    if (film && award[0]) tiles.push(tile(film, false, award));
+  });
+  $("#awards-grid").replaceChildren(...tiles);
+  $("#awards-text").textContent = AWARDS_TEXT;
+  $("#awards-text").hidden = !AWARDS_TEXT;
+  $("#awards").hidden = $("#awards-link").hidden = !tiles.length;
+}
 
 /* ---------- Genre buttons ---------- */
 const genreBar = $("#genres");
@@ -979,6 +1033,7 @@ function show(rows, genreRows) {
     .map(([name, ids]) => ({ name, ids: new Set(ids.filter((id) => known.has(id))) }))
     .filter((g) => g.ids.size);
   drawFeatured();
+  drawAwards();
   drawGenres();
   draw();
   if (current) {                       /* a film is open: bring its text up to date */
